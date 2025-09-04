@@ -1,0 +1,42 @@
+Data formats
+            pdf,excel,video,image,xml,etc.
+            
+MVC 
+        Model ≠ Just the Database
+        It includes the data structure, but also the rules and logic about the data.
+        For example, validating a user’s age, or calculating total price in a cart, often happens in the Model.
+        It talks to the database, but it’s more than that.
+        
+        View ≈ Frontend
+        Yes, the View is what the user sees.
+        In web apps, this is often HTML, CSS, JavaScript, or templates (like Jinja in Flask, Blade in Laravel).
+        But the View can also be rendered server-side – not always a separate frontend app.
+        
+        Controller ≈ Backend Logic
+        It takes user input (like a button click or form submission),
+        Decides what to do (call the Model),
+        And chooses which View to return.
+        
+        
+SQl (structured query language)
+        
+        DDL(Data defination language)-
+                   sublanguage
+                   helps to create the structure of table.
+                   create,drop,truncate.
+                   columns name is metadata(data about data/defination of the data)
+                   columns mandatory
+                   data type of column mandatory
+                   constraints optional
+                   create-to create table
+                   drop-table and its structure gets deleted
+                   truncate- only data gets deleted
+                   cannot Rollback
+        
+        DML(Data manipulation language)-
+                   insert data into sql table in the form of record.
+                   delete all existing /specific data from table.
+                   updating the existing columns values in existing table.
+                   Rollback.
+        
+        select

@@ -1,0 +1,59 @@
+Technical Questions
+Describe your experience with monitoring tools. Which tools have you used and for what purpose?
+
+What steps do you take when an application goes down unexpectedly?
+
+How do you analyze logs to identify root cause of an issue?
+
+Have you worked with SQL databases? Can you write a query to find duplicate records in a table?
+
+Explain the difference between L1, L2, and L3 support. What level have you worked in?
+
+What is your experience with job schedulers like Control-M, Autosys, or Cron?
+
+How do you handle application performance issues?
+
+Have you worked with any ticketing systems like JIRA, ServiceNow, or Remedy? Describe your workflow.
+
+How do you handle a situation where a high-priority ticket has no immediate fix?
+
+What is a memory leak? How would you identify it in a running application?
+
+🔧 Scenario-Based / Troubleshooting
+A user reports that the application is slow. What would be your approach to diagnose and resolve it?
+
+You receive an alert at 3 AM about high CPU usage on the app server. What’s your first step?
+
+You’ve applied a patch and the application is not starting anymore. What do you do next?
+
+There’s a recurring issue every Monday morning with a batch job failing. How would you go about investigating it?
+
+💼 Process / ITIL / Best Practices
+Are you familiar with ITIL processes? How do Incident and Problem Management differ?
+
+How do you prioritize tickets when multiple issues arise simultaneously?
+
+What kind of documentation do you maintain for the applications you support?
+
+How do you ensure smooth handover between shifts in a 24/7 support environment?
+
+👥 Behavioral / Soft Skills
+Describe a time you resolved a critical issue under pressure.
+
+Have you ever disagreed with a developer’s assessment of a bug? How did you handle it?
+
+How do you keep yourself up to date with the technologies related to your support domain?
+
+Tell me about a time you suggested a process improvement. What impact did it have?
+
+Optional: Platform/Tech-Specific Questions (based on your stack)
+For Linux-based applications:
+“What are your go-to Linux commands for troubleshooting an application issue?”
+
+For Web apps:
+“How would you debug a 500 Internal Server Error in a web application?”
+
+For Cloud-based apps:
+“Have you supported any applications hosted on AWS/Azure/GCP?”
+
+

@@ -1,0 +1,42 @@
+snowball and snowball edge
+
+server access logs:
+            what kind of information is required ,
+            who is accessing the data, from where.
+            we need to keep the logs in the new bucket because the source and destination is the same then the data will be blended with data in the bucket.
+            
+Cross region replication
+           Cross-Region Replication (CRR) is a feature of Amazon S3 that automatically replicates objects from one S3 bucket (source) to another in a different AWS Region (destination).
+           It’s used for:
+             Disaster recovery
+             Compliance
+             Latency reduction
+             Data sovereignty
+                 
+             when we uploaded the data in one of the bucket it automatically copied it can be in different region,same region and same account,same region and different account.
+             data is transfered from one bucket to another bucket
+             
+             cond.
+             versioning should be enable for the both buckets.
+             existing data will not be replicated.
+             replicated Objects are not replicated in other bucket.
+             
+             aws is charged for the crr data.
+             
+             kms need to create multiregion key to encrypt and decrypt data
+             
+             
+             if delete the file from the source location it will deleted from the destination or not the add the delete marker.so need to enable the delete marker replication.
+             delete marker is at source location.
+             
+             replica modification sync.
+                      when the file reaches the destination in case the any changes performed in the file at destination that change also be in the source file using that checkbox.
+                      
+                      
+lifecycle support transitions:
+      management->lifecycle configuraton
+          if we are applying for the entire bucket versioning is enabled,so we can create two types of rules one for active or the current version and one for the non current version
+          
+          by default data is in standard class.
+          data has to be stored in perticular class for min 30 days.
+          

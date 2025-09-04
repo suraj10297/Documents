@@ -1,0 +1,1939 @@
+Basic Commands
+
+
+
+1: pwd (Print Working Directory)
+Usage: pwd
+
+Description:
+
+Prints the current directory path.
+
+Useful when working in nested directories.
+
+Lets you confirm your current location in the filesystem.
+
+Example:
+
+bash
+Copy
+Edit
+$ pwd
+/home/user/projects
+
+
+2: ls (List Directory Contents)
+Usage: ls [options] [directory]
+
+Description:
+
+Lists files and directories in the current directory.
+
+Use -l for details, -a for hidden files, -h for sizes.
+
+Helps explore the contents of directories.
+
+Examples:
+
+bash
+Copy
+Edit
+$ ls
+file1.txt  file2.txt  myfolder
+
+$ ls -l
+drwxr-xr-x 2 user user 4096 May 27 10:00 myfolder
+-rw-r--r-- 1 user user 1024 May 27 09:30 file1.txt
+
+$ ls -a
+.  ..  .hiddenfile  file1.txt  myfolder
+
+
+3: cd (Change Directory)
+Usage: cd [directory]
+
+Description:
+
+Changes to a different directory.
+
+cd .. moves up one level, cd ~ goes to home.
+
+Essential for navigating between directories.
+
+Examples:
+
+bash
+Copy
+Edit
+$ cd /home/user/documents
+$ cd ..
+$ cd ~
+
+
+4: mkdir (Make Directory)
+Usage: mkdir [directory name]
+
+Description:
+
+Creates a new directory.
+
+Helps organize files into folders.
+
+Can create multiple directories at once.
+
+Example:
+
+bash
+Copy
+Edit
+$ mkdir newfolder
+
+
+5: rm (Remove Files or Directories)
+Usage: rm [options] [file or directory]
+
+Description:
+
+Deletes files or directories.
+
+Use -r for directories, -f to force.
+
+Be careful with rm -rf—it deletes everything without asking.
+
+Examples:
+
+bash
+Copy
+Edit
+$ rm file.txt
+$ rm -r myfolder
+$ rm -rf /path/to/directory
+
+
+6: cp (Copy Files or Directories)
+Usage: cp [source] [destination]
+
+Description:
+
+Copies files or directories.
+
+Use -r to copy directories.
+
+Useful for backups and duplication.
+
+Examples:
+
+bash
+Copy
+Edit
+$ cp file1.txt backup_file1.txt
+$ cp -r folder1 folder2
+
+
+7: mv (Move or Rename Files or Directories)
+Usage: mv [source] [destination]
+
+Description:
+
+Moves files or directories.
+
+Renames files when destination is a filename.
+
+Commonly used for organization.
+
+Examples:
+
+bash
+Copy
+Edit
+$ mv oldname.txt newname.txt
+$ mv file1.txt /home/user/documents/
+
+
+8: touch (Create an Empty File or Update File Timestamps)
+Usage: touch [file name]
+
+Description:
+
+Creates an empty file if it doesn’t exist.
+
+Updates timestamps if the file already exists.
+
+Useful for placeholders and scripts.
+
+Examples:
+
+bash
+Copy
+Edit
+$ touch newfile.txt
+$ touch existingfile.txt
+
+
+9: cat (Concatenate and Display File Contents)
+Usage: cat [file]
+
+Description:
+
+Displays file contents in the terminal.
+
+Can merge multiple files into one.
+
+Useful for quick file reads or merging.
+
+Examples:
+
+bash
+Copy
+Edit
+$ cat file1.txt
+$ cat file1.txt file2.txt > combined.txt
+
+
+10: echo (Display a Line of Text)
+Usage: echo [text]
+
+Description:
+
+Prints text to the terminal.
+
+Can also write text to a file.
+
+Commonly used in shell scripts.
+
+Examples:
+
+bash
+Copy
+Edit
+$ echo "Hello, World!"
+Hello, World!
+
+$ echo "Hello, World!" > hello.txt
+
+
+
+File and Directory Management
+
+
+11. chmod (Change File Modes or Access Permissions)
+Usage:
+
+bash
+Copy
+Edit
+chmod [options] [permissions] [file or directory]
+Description:
+Changes the access permissions of files or directories.
+Examples:
+
+bash
+Copy
+Edit
+chmod u+x script.sh     # Add execute permission for the user
+chmod 755 myfile.txt    # Set permissions: rwxr-xr-x
+
+
+12. chown (Change File Owner and Group)
+Usage:
+
+bash
+Copy
+Edit
+chown [owner][:group] [file or directory]
+Description:
+Changes the ownership of files or directories.
+Examples:
+
+bash
+Copy
+Edit
+chown user:group myfile.txt     # Change owner to 'user' and group to 'group'
+
+
+
+13. find (Search for Files in a Directory Hierarchy)
+Usage:
+
+bash
+Copy
+Edit
+find [path] [options] [expression]
+Description:
+Searches for files and directories matching a pattern.
+Examples:
+
+bash
+Copy
+Edit
+find /home/user -name "*.txt"   # Find all .txt files in /home/user
+find /var -type d               # Find all directories under /var
+
+
+14. grep (Search for Text Patterns in Files)
+Usage:
+
+bash
+Copy
+Edit
+grep [options] [pattern] [file]
+Description:
+Searches for a specific pattern of text in files.
+Examples:
+
+bash
+Copy
+Edit
+grep "error" logfile.txt        # Find lines containing "error"
+grep -i "Warning" logfile.txt   # Case-insensitive search for "Warning"
+
+
+15. tar (Archive Files)
+Usage:
+
+bash
+Copy
+Edit
+tar [options] [archive name] [file or directory]
+Description:
+Creates and extracts archive files.
+Examples:
+
+bash
+Copy
+Edit
+tar -czvf archive.tar.gz folder     # Create a compressed archive
+tar -xzvf archive.tar.gz            # Extract a compressed archive
+
+
+16. zip / unzip (Compress and Decompress Files)
+Usage:
+
+bash
+Copy
+Edit
+zip [archive name] [file or directory]
+unzip [archive name]
+Description:
+zip compresses files into a ZIP archive, unzip extracts them.
+Examples:
+
+bash
+Copy
+Edit
+zip -r archive.zip folder          # Create ZIP archive of folder
+unzip archive.zip                  # Extract ZIP archive
+
+
+17. ln (Create Hard and Symbolic Links)
+Usage:
+
+bash
+Copy
+Edit
+ln [options] [target] [link name]
+Description:
+Creates links to files.
+Examples:
+
+bash
+Copy
+Edit
+ln file.txt hardlink.txt           # Create a hard link
+ln -s /path/to/file symlink.txt    # Create a symbolic link
+
+
+18. df (Report File System Disk Space Usage)
+Usage:
+
+bash
+Copy
+Edit
+df [options]
+Description:
+Displays disk space usage.
+Examples:
+
+bash
+Copy
+Edit
+df -h                              # Human-readable disk usage
+
+
+19. du (Estimate File Space Usage)
+Usage:
+
+bash
+Copy
+Edit
+du [options] [file or directory]
+Description:
+Shows disk usage of files/directories.
+Examples:
+
+bash
+Copy
+Edit
+du -sh folder                      # Total size of folder
+
+
+20. rsync (Remote File and Directory Synchronization)
+Usage:
+
+bash
+Copy
+Edit
+rsync [options] [source] [destination]
+Description:
+Synchronizes files/directories efficiently.
+Examples:
+
+bash
+Copy
+Edit
+rsync -avz /source/ user@remote:/destination/   # Sync local folder to remote
+rsync -avz /backup/ /data/                      # Sync between local folders
+
+
+System Information
+
+
+
+21. uname (Print System Information)
+Usage:
+
+bash
+Copy
+Edit
+uname [options]
+Description:
+Displays system information such as kernel name, version, and hardware architecture. It helps in identifying the system’s details, especially useful for compatibility checks and troubleshooting.
+
+Examples:
+
+bash
+Copy
+Edit
+uname
+Prints the kernel name (e.g., Linux).
+
+bash
+Copy
+Edit
+uname -a
+Displays all system information (kernel name, version, architecture, etc.).
+
+bash
+Copy
+Edit
+uname -r
+Shows the kernel release version (e.g., 5.15.0-91-generic).
+
+
+22. top (Display Linux Tasks)
+Usage:
+
+bash
+Copy
+Edit
+top
+Description:
+Displays a real-time, interactive summary of system processes, CPU, and memory usage. Useful for monitoring system performance and identifying processes consuming the most resources.
+
+Examples:
+
+bash
+Copy
+Edit
+top
+Opens the live process monitoring interface.
+
+Inside top:
+
+Press M to sort by memory usage.
+
+Press P to sort by CPU usage.
+
+Press k and enter a PID to kill a process.
+
+
+23. htop (Interactive Process Viewer)
+Usage:
+
+bash
+Copy
+Edit
+htop
+Description:
+Similar to top, but provides a more user-friendly, color-coded interface. Allows navigation with arrow keys, easy process management, and filtering.
+
+Examples:
+
+bash
+Copy
+Edit
+htop
+Launches the htop interface.
+
+In htop:
+
+Use arrow keys to navigate.
+
+Press F6 to sort by different columns.
+
+Press F9 to kill a process.
+
+
+24. df (Report File System Disk Space Usage)
+Usage:
+
+bash
+Copy
+Edit
+df [options]
+Description:
+Reports disk space usage of file systems. It helps identify which partitions are filling up and ensures sufficient space is available.
+
+Examples:
+
+bash
+Copy
+Edit
+df
+Shows disk usage in blocks.
+
+bash
+Copy
+Edit
+df -h
+Displays disk usage in a human-readable format (MB, GB).
+
+bash
+Copy
+Edit
+df -T
+Shows filesystem type (e.g., ext4, xfs).
+
+
+25. du (Estimate File Space Usage)
+Usage:
+
+bash
+Copy
+Edit
+du [options] [file or directory]
+Description:
+Summarizes disk usage of files and directories. Helps in identifying which files or folders consume the most space.
+
+Examples:
+
+bash
+Copy
+Edit
+du -sh /var/log
+Shows the total size of the /var/log directory in human-readable format.
+
+bash
+Copy
+Edit
+du -ah /home/user
+Lists sizes of all files and subdirectories under /home/user.
+
+bash
+Copy
+Edit
+du -c /home/user/*
+Displays sizes of items and a grand total.
+
+
+26. free (Display Memory Usage)
+Usage:
+
+bash
+Copy
+Edit
+free [options]
+Description:
+Shows the system’s memory usage: total, used, free, and available RAM and swap. Useful for diagnosing memory bottlenecks.
+
+Examples:
+
+bash
+Copy
+Edit
+free
+Displays memory usage in KB.
+
+bash
+Copy
+Edit
+free -h
+Shows memory usage in human-readable units (MB, GB).
+
+bash
+Copy
+Edit
+free -m
+Displays memory usage in MB.
+
+
+27. uptime (Tell How Long the System Has Been Running)
+Usage:
+
+bash
+Copy
+Edit
+uptime
+Description:
+Shows the current time, system uptime, number of logged-in users, and load averages for the past 1, 5, and 15 minutes.
+
+Examples:
+
+bash
+Copy
+Edit
+uptime
+Example output:
+
+bash
+Copy
+Edit
+14:32:01 up 3 days, 4:12, 2 users, load average: 0.15, 0.08, 0.10
+
+
+28. hostname (Show or Set the System’s Host Name)
+Usage:
+
+bash
+Copy
+Edit
+hostname [options] [name]
+Description:
+Displays or sets the system’s hostname. Hostnames help identify the machine in a networked environment.
+
+Examples:
+
+bash
+Copy
+Edit
+hostname
+Shows the current hostname (e.g., server1).
+
+bash
+Copy
+Edit
+hostname myserver
+Sets the system’s hostname to myserver.
+
+
+29. uname -r (Display Kernel Version)
+Usage:
+
+bash
+Copy
+Edit
+uname -r
+Description:
+A shortcut command that outputs the kernel version only, useful for checking the system’s kernel release.
+
+Examples:
+
+bash
+Copy
+Edit
+uname -r
+Example output: 5.15.0-91-generic.
+
+
+30. vmstat (Report Virtual Memory Statistics)
+Usage:
+
+bash
+Copy
+Edit
+vmstat [options] [delay [count]]
+Description:
+Reports system performance metrics: processes, memory, paging, block I/O, and CPU activity. Useful for performance monitoring.
+
+Examples:
+
+bash
+Copy
+Edit
+vmstat
+Displays a snapshot of system performance.
+
+bash
+Copy
+Edit
+vmstat 5 3
+Reports system statistics every 5 seconds, 3 times.
+
+
+31. iostat (Report CPU and I/O Statistics)
+Usage:
+
+bash
+Copy
+Edit
+iostat [options] [delay [count]]
+Description:
+Reports CPU usage and I/O statistics of devices. Helps identify performance bottlenecks related to disk usage.
+
+Examples:
+
+bash
+Copy
+Edit
+iostat
+Displays CPU and device I/O statistics.
+
+bash
+Copy
+Edit
+iostat -x
+Shows extended statistics like %util (disk utilization).
+
+bash
+Copy
+Edit
+iostat 2 5
+Updates every 2 seconds, 5 times.
+
+
+Network Management
+
+
+
+
+32. ping
+Usage:
+
+bash
+Copy
+Edit
+ping [options] [destination]
+Description:
+Tests the connectivity between your system and a remote host by sending ICMP Echo Request packets and measuring the response time. It's useful for checking if a host is reachable and measuring network latency.
+Examples:
+
+bash
+Copy
+Edit
+ping google.com          # Ping Google's servers
+ping 8.8.8.8             # Ping Google's public DNS server
+ping -c 4 google.com     # Send only 4 packets
+ping -i 2 google.com     # Set interval of 2 seconds between packets
+ping -t 10 google.com    # Ping for 10 seconds (some versions)
+
+
+33. ifconfig
+Usage:
+
+bash
+Copy
+Edit
+ifconfig [interface] [options]
+Description:
+Displays or configures network interfaces on the system. It can show IP addresses, MAC addresses, and other network details. Often replaced by ip in modern Linux systems.
+Examples:
+
+bash
+Copy
+Edit
+ifconfig                  # Show all network interfaces
+ifconfig eth0             # Show details for interface eth0
+ifconfig eth0 down        # Disable eth0 interface
+ifconfig eth0 up          # Enable eth0 interface
+ifconfig eth0 192.168.1.10 netmask 255.255.255.0  # Set IP address manually
+
+
+34. ip
+Usage:
+
+bash
+Copy
+Edit
+ip [options] [object]
+Description:
+A modern replacement for ifconfig, route, and arp, ip manages network interfaces, addresses, routing, and tunnels. It provides more features and is recommended over older commands.
+Examples:
+
+bash
+Copy
+Edit
+ip addr show                  # Show all IP addresses
+ip link show                  # Show all interfaces
+ip addr add 192.168.1.100/24 dev eth0  # Assign an IP address
+ip route show                 # Show routing table
+ip link set eth0 up           # Enable eth0
+ip link set eth0 down         # Disable eth0
+
+
+35. netstat
+Usage:
+
+bash
+Copy
+Edit
+netstat [options]
+Description:
+Displays network connections, routing tables, and network interface statistics. It's useful for identifying open ports, active connections, and routing information.
+Examples:
+
+bash
+Copy
+Edit
+netstat -tuln         # Show all listening ports
+netstat -anp          # Show all connections with process IDs
+netstat -i            # Show interface statistics
+netstat -r            # Show routing table
+
+
+36. ss
+Usage:
+
+bash
+Copy
+Edit
+ss [options]
+Description:
+A faster and more detailed alternative to netstat. ss provides information about sockets, including TCP, UDP, and raw sockets.
+Examples:
+
+bash
+Copy
+Edit
+ss -tuln                  # Show listening ports
+ss -s                     # Summary of connections
+ss -tp                    # Show TCP connections with process info
+ss -u                     # Show UDP sockets
+
+
+37. traceroute
+Usage:
+
+bash
+Copy
+Edit
+traceroute [destination]
+Description:
+Traces the route packets take to reach a network host, showing each hop (router) and the time taken. Useful for diagnosing network path issues.
+Examples:
+
+bash
+Copy
+Edit
+traceroute google.com              # Trace the path to Google's servers
+traceroute 8.8.8.8                 # Trace to a specific IP
+traceroute -m 5 google.com         # Limit maximum hops to 5
+
+
+38. nslookup
+Usage:
+
+bash
+Copy
+Edit
+nslookup [domain]
+Description:
+Queries DNS servers to resolve domain names to IP addresses or vice versa. Useful for basic DNS troubleshooting.
+Examples:
+
+bash
+Copy
+Edit
+nslookup google.com                 # Get IP of google.com
+nslookup 8.8.8.8                    # Reverse DNS lookup for IP
+nslookup                            # Enter interactive mode for multiple queries
+
+
+39. dig
+Usage:
+
+bash
+Copy
+Edit
+dig [options] [domain]
+Description:
+A powerful DNS query tool that provides detailed DNS information, including record types (A, MX, TXT, etc.). Often preferred over nslookup.
+Examples:
+
+bash
+Copy
+Edit
+dig google.com                     # Get A records for google.com
+dig google.com +short              # Get only the IP address
+dig google.com MX                  # Get mail servers for google.com
+dig @8.8.8.8 example.com           # Query using a specific DNS server
+
+
+40. scp
+Usage:
+
+bash
+Copy
+Edit
+scp [options] [source] [destination]
+Description:
+Copies files between hosts securely over SSH. It ensures data confidentiality during transfer.
+Examples:
+
+bash
+Copy
+Edit
+scp file.txt user@remote:/path/           # Copy file to remote host
+scp user@remote:/path/file.txt .          # Copy file from remote to current directory
+scp -r mydir user@remote:/path/           # Copy entire directory recursively
+
+
+41. ssh
+Usage:
+
+bash
+Copy
+Edit
+ssh [options] [user@hostname]
+Description:
+Connects to a remote server using the SSH protocol, allowing secure remote command-line access.
+Examples:
+
+bash
+Copy
+Edit
+ssh user@192.168.1.10                # Connect to remote server by IP
+ssh user@server.example.com          # Connect to server by hostname
+ssh -i key.pem user@server           # Connect using a private key
+
+
+42. wget
+Usage:
+
+bash
+Copy
+Edit
+wget [options] [URL]
+Description:
+Non-interactive file downloader for HTTP, HTTPS, and FTP protocols. Ideal for scripts and automation.
+Examples:
+
+bash
+Copy
+Edit
+wget http://example.com/file.zip               # Download a file
+wget -O newname.zip http://example.com/file.zip # Save as new name
+wget -c http://example.com/largefile.zip       # Resume a partial download
+
+
+43. curl
+Usage:
+
+bash
+Copy
+Edit
+curl [options] [URL]
+Description:
+Transfers data to/from servers using a wide range of protocols. Supports downloads, uploads, APIs, and more.
+Examples:
+
+bash
+Copy
+Edit
+curl -O http://example.com/file.zip            # Download a file
+curl -I http://example.com                     # Fetch HTTP headers only
+curl -X POST -d "param=value" http://example.com/api  # POST data
+curl -u user:pass http://example.com           # Use authentication
+
+
+
+44. nmap
+Usage:
+
+bash
+Copy
+Edit
+nmap [options] [target]
+Description:
+Network scanning tool that identifies open ports, running services, and potential vulnerabilities. Essential for network security assessments.
+Examples:
+
+bash
+Copy
+Edit
+nmap 192.168.1.1                      # Scan a single host
+nmap 192.168.1.0/24                   # Scan an entire subnet
+nmap -sV example.com                  # Detect service versions
+nmap -A example.com                   # Enable OS detection, version detection, and script scanning
+
+
+45. tcpdump
+Usage:
+
+bash
+Copy
+Edit
+tcpdump [options]
+Description:
+Captures and analyzes network packets in real-time. Ideal for troubleshooting network issues.
+Examples:
+
+bash
+Copy
+Edit
+tcpdump -i eth0                      # Capture packets on eth0
+tcpdump -i eth0 port 80              # Capture HTTP traffic
+tcpdump -nn -v -i eth0               # Verbose output, no DNS resolution
+tcpdump -w capture.pcap              # Save packets to a file for later analysis
+
+
+User and Permission Management
+
+
+46. useradd / adduser (Create a New User)
+Usage:
+
+bash
+Copy
+Edit
+useradd [options] username  
+adduser [username]
+Description:
+useradd and adduser create new user accounts. While useradd is lower-level and requires options for configuration, adduser is a user-friendly script that guides you through the process interactively.
+Examples:
+
+bash
+Copy
+Edit
+useradd john                    # Create user 'john'
+useradd -m -s /bin/bash john    # Create user with home directory and bash shell
+adduser john                    # Interactive user creation for 'john'
+
+
+47. usermod (Modify a User Account)
+Usage:
+
+bash
+Copy
+Edit
+usermod [options] username
+Description:
+Modifies existing user accounts, such as changing username, home directory, shell, or group membership.
+Examples:
+
+bash
+Copy
+Edit
+usermod -l newname oldname      # Change username from oldname to newname
+usermod -d /home/newdir john    # Change home directory for john
+usermod -aG sudo john           # Add john to the sudo group
+
+
+48. userdel (Delete a User Account)
+Usage:
+
+bash
+Copy
+Edit
+userdel [options] username
+Description:
+Deletes a user account from the system. With the -r option, it also removes the user's home directory and mail spool.
+Examples:
+
+bash
+Copy
+Edit
+userdel john                     # Delete user 'john' (home directory remains)
+userdel -r john                  # Delete user 'john' and their home directory
+
+
+49. passwd (Change User Password)
+Usage:
+
+bash
+Copy
+Edit
+passwd [username]
+Description:
+Changes a user’s password. Can also lock/unlock accounts and manage password expiration. Without arguments, it changes the current user's password.
+Examples:
+
+bash
+Copy
+Edit
+passwd john                      # Change password for user 'john'
+passwd                           # Change your own password
+passwd -l john                   # Lock user 'john' account
+passwd -u john                   # Unlock user 'john' account
+
+
+50. groups (Show User Groups)
+Usage:
+
+bash
+Copy
+Edit
+groups [username]
+Description:
+Displays the groups that a user belongs to. Useful for checking group memberships.
+Examples:
+
+bash
+Copy
+Edit
+groups john                      # Show groups for user 'john'
+groups                           # Show groups for the current user
+
+
+51. sudo (Execute a Command as Another User)
+Usage:
+
+bash
+Copy
+Edit
+sudo [command]
+Description:
+Allows a user to execute a command as another user (typically root) based on permissions in /etc/sudoers. Essential for performing admin tasks.
+Examples:
+
+bash
+Copy
+Edit
+sudo apt-get update              # Run package update as superuser
+sudo reboot                      # Reboot the system
+sudo -u john whoami              # Run whoami as user 'john'
+
+
+52. chown (Change File Owner and Group)
+Usage:
+
+bash
+Copy
+Edit
+chown [owner][:group] [file]
+Description:
+Changes the owner and/or group of a file or directory.
+Examples:
+
+bash
+Copy
+Edit
+chown john file.txt              # Change owner to 'john'
+chown john:admin file.txt        # Change owner to 'john' and group to 'admin'
+chown -R john:admin /data        # Change ownership recursively for /data
+
+
+53. chmod (Change File Modes or Access Permissions)
+Usage:
+
+bash
+Copy
+Edit
+chmod [permissions] [file]
+Description:
+Sets access permissions for files or directories using numeric (e.g., 755) or symbolic (e.g., u+x) modes.
+Examples:
+
+bash
+Copy
+Edit
+chmod 644 file.txt               # Owner read/write, others read-only
+chmod u+x script.sh              # Add execute for user
+chmod -R 755 /var/www            # Recursively set permissions
+
+
+54. umask (Set Default File Permissions)
+Usage:
+
+bash
+Copy
+Edit
+umask [mask]
+Description:
+Defines the default permission mask for newly created files and directories. A mask of 022 results in default permissions of 755 for directories and 644 for files.
+Examples:
+
+bash
+Copy
+Edit
+umask 022                        # Default: 755 for directories, 644 for files
+umask 077                        # Default: 700 for directories, 600 for files
+
+
+55. id (Print User and Group Information)
+Usage:
+
+bash
+Copy
+Edit
+id [username]
+Description:
+Displays the UID, GID, and group memberships of a user.
+Examples:
+
+bash
+Copy
+Edit
+id                               # Show current user info
+id john                          # Show UID, GID, and groups for user 'john'
+
+
+56. su (Substitute User Identity)
+Usage:
+
+bash
+Copy
+Edit
+su [options] [username]
+Description:
+Switches to another user account, optionally loading their environment. If no username is specified, defaults to the root user.
+Examples:
+
+bash
+Copy
+Edit
+su                               # Switch to root
+su john                          # Switch to user 'john'
+su - john                        # Switch and load 'john's environment
+
+
+57. gpasswd (Administer /etc/group and /etc/gshadow)
+Usage:
+
+bash
+Copy
+Edit
+gpasswd [options] [group]
+Description:
+Manages group memberships, sets group passwords, and adds/removes users from groups.
+Examples:
+
+bash
+Copy
+Edit
+gpasswd -a john admin            # Add 'john' to group 'admin'
+gpasswd -d john admin            # Remove 'john' from group 'admin'
+gpasswd admin                    # Set password for group 'admin'
+
+
+58. passwd -l (Lock a User Account)
+Usage:
+
+bash
+Copy
+Edit
+passwd -l [username]
+Description:
+Locks a user account, preventing login without deleting the account.
+Examples:
+
+bash
+Copy
+Edit
+passwd -l john                   # Lock 'john' account
+
+
+59. passwd -u (Unlock a User Account)
+Usage:
+
+bash
+Copy
+Edit
+passwd -u [username]
+Description:
+Unlocks a previously locked account.
+Examples:
+
+bash
+Copy
+Edit
+passwd -u john                   # Unlock 'john' account
+
+
+60. who (Show Who is Logged On)
+Usage:
+
+bash
+Copy
+Edit
+who
+Description:
+Lists users currently logged into the system, including their terminals and login times.
+Examples:
+
+bash
+Copy
+Edit
+who                              # Show active users
+
+
+61. w (Show Who is Logged On and What They Are Doing)
+Usage:
+
+bash
+Copy
+Edit
+w
+Description:
+Displays active users, their terminal, login time, idle time, and the command they are running.
+Examples:
+
+bash
+Copy
+Edit
+w                                # Detailed info on logged-in users and their activity
+
+
+62. last (Show Listing of Last Logged in Users)
+Usage:
+
+bash
+Copy
+Edit
+last [options]
+Description:
+Shows a log of the last users who logged into the system, their login time, duration, and source.
+Examples:
+
+bash
+Copy
+Edit
+last                             # Show list of recent logins
+last -x                          # Include system shutdown/reboot events
+last john                        # Show login history for 'john'
+
+
+
+Package Management
+
+
+63. apt-get / apt (Debian/Ubuntu Package Handling Utility)
+Usage:
+apt-get [options] [command]
+apt [options] [command]
+
+Description:
+Tools for managing packages in Debian-based systems (e.g., Ubuntu).
+apt is a newer, more user-friendly frontend that combines features of apt-get, apt-cache, and dpkg.
+
+Examples:
+
+bash
+Copy
+Edit
+apt-get update        # Update package lists
+apt-get upgrade       # Upgrade all packages
+apt-get install nginx # Install nginx
+apt-get remove nginx  # Remove nginx
+apt search apache     # Search for Apache packages
+
+
+64. yum / dnf (CentOS/Fedora Package Manager)
+Usage:
+yum [options] [command]
+dnf [options] [command]
+
+Description:
+Package managers for RPM-based systems.
+dnf is the modern version of yum with better performance and syntax.
+
+Examples:
+
+bash
+Copy
+Edit
+yum install httpd     # Install Apache on CentOS 7
+dnf install httpd     # Install Apache on Fedora
+yum update            # Update all packages
+dnf remove nginx      # Remove nginx
+
+
+65. rpm (RPM Package Manager)
+Usage:
+rpm [options] [command]
+
+Description:
+Low-level tool for managing .rpm packages. Used to install, remove, query, and verify packages.
+
+Examples:
+
+bash
+Copy
+Edit
+rpm -i nginx.rpm        # Install a package
+rpm -e nginx            # Remove a package
+rpm -qa                 # List all installed packages
+rpm -qf /etc/passwd     # Find package owning a file
+
+
+66. dpkg (Debian Package Manager)
+Usage:
+dpkg [options] [command]
+
+Description:
+Low-level tool for .deb package management on Debian-based systems.
+
+Examples:
+
+bash
+Copy
+Edit
+dpkg -i nginx.deb         # Install a .deb package
+dpkg -r nginx             # Remove a package
+dpkg -l                   # List all installed packages
+dpkg --configure -a       # Configure unpacked packages
+
+
+67. pacman (Arch Linux Package Manager)
+Usage:
+pacman [options] [command]
+
+Description:
+Arch Linux package manager, used for both official and AUR (user-contributed) packages.
+
+Examples:
+
+bash
+Copy
+Edit
+pacman -Syu            # Synchronize and upgrade system
+pacman -S firefox      # Install Firefox
+pacman -R nginx        # Remove nginx
+pacman -Ss nginx       # Search for nginx package
+
+
+68. snap (Snap Package Manager)
+Usage:
+snap [options] [command]
+
+Description:
+Manages "snaps" — containerized applications that work across distributions.
+
+Examples:
+
+bash
+Copy
+Edit
+snap install vlc         # Install VLC snap
+snap remove vlc          # Remove VLC snap
+snap refresh             # Update all snaps
+snap list                # List installed snaps
+
+
+69. flatpak (Flatpak Package Manager)
+Usage:
+flatpak [options] [command]
+
+Description:
+A system for running sandboxed desktop applications on Linux.
+
+Examples:
+
+bash
+Copy
+Edit
+flatpak install flathub org.gimp.GIMP   # Install GIMP from Flathub
+flatpak remove org.gimp.GIMP            # Remove GIMP
+flatpak update                          # Update all Flatpaks
+flatpak list                            # List installed Flatpaks
+
+
+70. apt-cache (Debian/Ubuntu Package Query Tool)
+Usage:
+apt-cache [command]
+
+Description:
+Queries package information from the APT database.
+
+Examples:
+
+bash
+Copy
+Edit
+apt-cache search nginx      # Search for nginx packages
+apt-cache show nginx        # Show details about nginx package
+apt-cache depends nginx     # Show dependencies for nginx
+
+
+
+71. brew (Linuxbrew Package Manager)
+Usage:
+brew [command]
+
+Description:
+A cross-platform package manager (Linux and macOS) for installing additional software.
+
+Examples:
+
+bash
+Copy
+Edit
+brew install node        # Install Node.js
+brew remove node         # Remove Node.js
+brew update              # Update package definitions
+brew upgrade             # Upgrade installed packages
+
+
+Process Management
+
+
+72. ps (Report a Snapshot of Current Processes)
+Usage:
+ps [options]
+
+Description:
+Displays information about running processes, including their PID, TTY, CPU usage, and command. Useful for monitoring or troubleshooting processes.
+
+Examples:
+
+bash
+Copy
+Edit
+ps aux               # Show all processes in detailed format
+ps -ef               # Show all processes in full format
+ps -u username       # Show processes owned by a user
+
+
+73. top (Display Linux Tasks)
+Usage:
+top
+
+Description:
+Provides a dynamic, real-time view of system processes, including CPU and memory usage.
+
+Examples:
+
+bash
+Copy
+Edit
+top                  # Launch top interactive viewer
+
+
+74. htop (Interactive Process Viewer)
+Usage:
+htop
+
+Description:
+Enhanced, user-friendly alternative to top with color-coded output and interactive features like sorting and filtering.
+
+Examples:
+
+bash
+Copy
+Edit
+htop                 # Launch htop viewer
+
+
+75. kill (Terminate a Process by PID)
+Usage:
+kill [options] [PID]
+
+Description:
+Sends signals to processes by PID. Most common is SIGKILL (9) for forceful termination.
+
+Examples:
+
+bash
+Copy
+Edit
+kill 1234            # Send SIGTERM (default) to PID 1234
+kill -9 1234         # Force kill process 1234
+
+
+76. killall (Kill Processes by Name)
+Usage:
+killall [options] [process name]
+
+Description:
+Kills all processes by name, useful for stopping multiple instances of a program.
+
+Examples:
+
+bash
+Copy
+Edit
+killall firefox       # Terminate all firefox processes
+killall -9 apache2    # Forcefully terminate all apache2 processes
+
+
+77. pkill (Send Signals to Processes by Name)
+Usage:
+pkill [options] [process name]
+
+Description:
+Sends signals to processes by name and can filter by user, session, or other attributes.
+
+Examples:
+
+bash
+Copy
+Edit
+pkill sshd            # Terminate sshd processes
+pkill -9 sshd         # Forcefully kill sshd processes
+pkill -u user         # Kill all processes owned by 'user'
+
+78. nice (Run a Command with Modified Scheduling Priority)
+Usage:
+nice [options] [command]
+
+Description:
+Runs a command with a specified priority (niceness). Lower value = higher priority.
+
+Examples:
+
+bash
+Copy
+Edit
+nice -n 10 tar czf backup.tar.gz /data   # Run tar with niceness 10
+
+
+79. renice (Alter the Priority of a Running Process)
+Usage:
+renice [options] [new priority] [PID]
+
+Description:
+Changes the niceness (priority) of a running process.
+
+Examples:
+
+bash
+Copy
+Edit
+renice -n 10 1234     # Change priority of PID 1234 to 10
+
+
+80. bg (Resume a Suspended Job in the Background)
+Usage:
+bg [job ID]
+
+Description:
+Resumes a stopped job and runs it in the background.
+
+Examples:
+
+bash
+Copy
+Edit
+Ctrl+Z                # Suspend a job
+bg                    # Resume the most recent job in the background
+bg %1                 # Resume job 1 in the background
+
+
+81. fg (Bring a Job to the Foreground)
+Usage:
+fg [job ID]
+
+Description:
+Brings a background job to the foreground.
+
+Examples:
+
+bash
+Copy
+Edit
+fg                    # Bring the most recent job to foreground
+fg %1                 # Bring job 1 to foreground
+
+
+82. jobs (List Active Jobs)
+Usage:
+jobs
+
+Description:
+Lists all background or suspended jobs in the current shell session.
+
+Examples:
+
+bash
+Copy
+Edit
+jobs                  # List background jobs
+
+
+83. strace (Trace System Calls and Signals)
+Usage:
+strace [options] [command]
+
+Description:
+Monitors and displays system calls and signals of a process for debugging.
+
+Examples:
+
+bash
+Copy
+Edit
+strace ls             # Trace system calls of ls command
+strace -p 1234        # Trace an existing process by PID
+
+
+84. lsof (List Open Files)
+Usage:
+lsof [options]
+
+Description:
+Lists all open files and the processes using them (files, sockets, ports).
+
+Examples:
+
+bash
+Copy
+Edit
+lsof -i :80           # List processes using port 80
+lsof /var/log/syslog  # List processes using the syslog file
+lsof -u user          # Show open files for a user
+
+
+85. systemctl (Examine and Control the Systemd System and Service Manager)
+Usage:
+systemctl [options] [command]
+
+Description:
+Controls services, targets, and the system state in systems using systemd.
+
+Examples:
+
+bash
+Copy
+Edit
+systemctl status nginx     # Check nginx service status
+systemctl start nginx      # Start nginx service
+systemctl stop nginx       # Stop nginx service
+systemctl enable nginx     # Enable nginx on boot
+systemctl disable nginx    # Disable nginx on boot
+
+
+86. service (Run a System V Init Script)
+Usage:
+service [service name] [command]
+
+Description:
+Manages services in older systems using System V init scripts.
+
+Examples:
+
+bash
+Copy
+Edit
+service apache2 restart    # Restart Apache
+service nginx status       # Check nginx status
+service sshd start         # Start SSH daemon
+
+
+Disk Management
+
+87. fdisk (Partition Table Manipulator for Linux)
+Usage:
+fdisk [device]
+
+Description:
+Command-line utility to view and edit the partition table on a disk. It allows creating, deleting, and modifying partitions.
+
+Examples:
+
+bash
+Copy
+Edit
+fdisk /dev/sda          # Open partition table for /dev/sda
+
+
+88. parted (A Partition Editor)
+Usage:
+parted [device]
+
+Description:
+Advanced partition editor supporting GPT and large disks. Enables partition creation, resizing, and moving.
+
+Examples:
+
+bash
+Copy
+Edit
+parted /dev/sda         # Manage partitions on /dev/sda
+
+
+89. mkfs (Build a Linux File System)
+Usage:
+mkfs [options] [device]
+
+Description:
+Creates a filesystem on a partition.
+
+Examples:
+
+bash
+Copy
+Edit
+mkfs.ext4 /dev/sda1     # Format /dev/sda1 as ext4 filesystem
+
+
+90. mount (Mount a File System)
+Usage:
+mount [options] [device] [mount point]
+
+Description:
+Attaches a filesystem to the system’s directory tree.
+
+Examples:
+
+bash
+Copy
+Edit
+mount /dev/sda1 /mnt    # Mount /dev/sda1 at /mnt
+
+
+91. umount (Unmount File Systems)
+Usage:
+umount [options] [mount point]
+
+Description:
+Detaches a mounted filesystem from the system.
+
+Examples:
+
+bash
+Copy
+Edit
+umount /mnt             # Unmount filesystem at /mnt
+
+
+92. lsblk (List Information About Block Devices)
+Usage:
+lsblk [options]
+
+Description:
+Lists information about block devices (disks, partitions), including size and mount points in a tree format.
+
+Examples:
+
+bash
+Copy
+Edit
+lsblk                   # Show block devices tree
+lsblk -f                # Show filesystem info
+
+
+93. blkid (Locate/Print Block Device Attributes)
+Usage:
+blkid [options] [device]
+
+Description:
+Prints UUID, filesystem type, and other attributes of block devices.
+
+Examples:
+
+bash
+Copy
+Edit
+blkid /dev/sda1         # Show UUID and type for /dev/sda1
+blkid                   # Show info for all devices
+
+
+94. df (Report File System Disk Space Usage)
+Usage:
+df [options]
+
+Description:
+Shows disk space used and available on mounted filesystems.
+
+Examples:
+
+bash
+Copy
+Edit
+df -h                   # Human-readable format (MB/GB)
+df -T                   # Include filesystem type
+
+
+95. du (Estimate File Space Usage)
+Usage:
+du [options] [directory or file]
+
+Description:
+Summarizes disk usage of files and directories.
+
+Examples:
+
+bash
+Copy
+Edit
+du -sh /var/log         # Show total size of /var/log in human-readable form
+du -ah /home/user       # Show size of all files and directories in /home/user
+
+
+96. fsck (File System Consistency Check and Repair)
+Usage:
+fsck [options] [file system]
+
+Description:
+Checks and repairs inconsistencies in filesystems.
+
+Examples:
+
+bash
+Copy
+Edit
+fsck /dev/sda1          # Check and repair /dev/sda1 filesystem
+fsck -y /dev/sda1       # Automatically answer yes to fixes
+
+
+97. tune2fs (Adjust Tunable File System Parameters on ext2/ext3/ext4 File Systems)
+Usage:
+tune2fs [options] [device]
+
+Description:
+Modify parameters of ext2/3/4 filesystems like check intervals, mount counts, etc.
+
+Examples:
+
+bash
+Copy
+Edit
+tune2fs -c 20 /dev/sda1   # Set max mounts before forced fsck to 20
+tune2fs -l /dev/sda1      # List current filesystem parameters
+
+
+98. swapoff (Disable Swap Space)
+Usage:
+swapoff [device]
+
+Description:
+Disables swap space on the specified device.
+
+Examples:
+
+bash
+Copy
+Edit
+swapoff /dev/sda2        # Disable swap on /dev/sda2
+
+
+99. swapon (Enable Swap Space)
+Usage:
+swapon [device]
+
+Description:
+Enables swap space on the specified device.
+
+Examples:
+
+bash
+Copy
+Edit
+swapon /dev/sda2         # Enable swap on /dev/sda2
+
+
+100. mount -o remount (Remount a File System with Different Options)
+Usage:
+mount -o remount,[options] [mount point]
+
+Description:
+Changes mount options of a mounted filesystem without unmounting it.
+
+Examples:
+
+bash
+Copy
+Edit
+mount -o remount,rw /mnt     # Remount /mnt as read-write
+mount -o remount,ro /mnt     # Remount /mnt as read-only
+
+

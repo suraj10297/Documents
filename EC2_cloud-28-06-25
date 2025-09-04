@@ -1,0 +1,72 @@
+EC2: virtual private cloud
+ 
+ compute platform is made up of hardware,software,storage
+  
+-  hardware in aws it is INSTANCE TYPE
+            VCPU(virtual cpu)/RAM/network
+            we can change it, upgrade,downgrade as per the requirement.there will be a downtime associated with the application for sometime while upgrading and downgrading and changing.
+            
+            https://aws.amazon.com/ec2/instance-types/  
+            
+ - softwrea in aws it is AMI(AMAZON MACHINE IMAGE)
+            takes care of os and softwares
+            
+ - STORAGE in aws it is EBS(ELASTIC BLOCK STORE)
+            EBS :is persistance in nature,changing size not decreasing
+            
+            instance store:depends on the instance type,  size is fixed, non persistance   
+            1 x 59 NVMe SSD: 1 is no of volume,59 gb ,NVMe-non volatile memory(after reboot the data will be deleted)
+            
+            
+EC2 freetier 750h/month  t2 micro/t3 micro
+AMI for free there is no limit.
+EBS 30gb is free
+            gp2/gp3, magnetic  are free.
+            iops is not free of cost
+configure storage is by default is 1.
+Free tier eligible customers can get up to 30 GB of EBS General Purpose (SSD) or Magnetic storage
+
+gp2/3  general purpose
+
+IOPS stands for Input/Output Operations Per Second. It is a key performance metric used to measure how fast a storage device can read/write data.
+In AWS (Amazon Web Services), IOPS is especially relevant for services like Amazon EBS (Elastic Block Store), EC2, RDS, and EFS.
+ What is IOPS?
+IOPS: Number of read and write operations your storage can handle per second.
+It's a measure of performance for disks.
+Important for database workloads, high-throughput applications, file systems, etc.
+
+cofigure storage
+       root volume cannot be changed.not add or remove .size can be increase but not the decreased.
+       
+       if EBS volume is generated once can not reduce the size.
+       every EBS has max capacity 16TB
+ 
+ KEY PAIR--       
+aws working on the basis of key pairs.
+key pairs are combintion of public and private key.
+
+RSA algorithm
+public key always resides inside the server.
+private key always with the person who is access that machine.
+
+in complex system one server is access another server.so one server has private key and other server has public key.these key always linked with user.keys are not generic.always associated with user.
+
+aws is gives us the private key download one time.if key is lost then aws not gives the another key for that pair we need to change the server.
+key is in the pem format.
+username is fixed on the AMI.
+we can make make pem to ppk but not make ppk to pem.
+global standard firewall is used so there is any firewall is used to block allow the traffic.it is sg security group as called in aws.no rules.so the all traffic is denied.so the firewall dont allow the inbound and otbound traffic.inbound is ingress.outbound is engress.no traffic is go inside and outside by default.
+to allow the traffic we need to make rules.
+security groups are statefull in nature means which port is allow in inbound that port also allows in outbound.
+pending state to running state.if stop/pause > stopping > Stopped
+running > Delete/ter >Shutting Down> terminated > 
+once terminated server can not be restored.
+
+putty only accept .ppk format. .pem to .ppk is possible but .ppk to .pem not.
+we are using putty software to genrate key pair. i can genrate key pair from the putty 
+but we are using only for conversion.pem to ppk 
+
+
+in linux  convert cmd: puttygen Devops_mumbai.pem -o Devops_mumbai.ppk
+
+puttygen is key gnrator not a key convertor so 

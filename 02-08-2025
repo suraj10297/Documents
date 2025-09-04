@@ -1,0 +1,121 @@
+version control
+   
+   types
+     central vcs- in this vcs developer directly workrd on remote repository no local copy.
+                  offline work is not possible need to connect internate.
+                  need to push pill data to updated code.
+     distibuted vcs-
+                  eevry developer push pull the changes on local repository.
+                  no need internet saved the changes somewhere on the local repository through thre loacl machine.
+                  after changing an testing on the local repo .code will push to central repo to visible th changes to all.
+                  mostly used.
+                  
+  git lifecycle                 
+local copy of remote repository(github,etc) on my machine is the working directory.
+after changes moved on the staging area.only that files surely completed are moved and available to all and also moved for the ready to move on remote repo.
+after commit the changes will move on to remote repo.
+after commit one id is generate is commit id . 
+
+public rpo :
+       no need to give access.directly accessible
+       only owner give access to change the commit 
+private repo:
+
+class
+https://github.com/cloudtraineer/DevOpsToolkit/tree/master
+
+
+termianal commands to clone the git repository to local machine
+credentek@credentek-desktop:~/Music/devops/REPOS$ git clone https://github.com/suraj10297/technogeeksdevops.git
+Cloning into 'technogeeksdevops'...
+warning: You appear to have cloned an empty repository.
+credentek@credentek-desktop:~/Music/devops/REPOS$ cd technogeeksdevops/
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ ls -a
+.  ..  .git
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ ^C
+
+
+in case .git is file not there then use 
+
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git init
+Reinitialized existing Git repository in /home/credentek/Music/devops/REPOS/technogeeksdevops/.git/
+
+when creating the new file file is untracked the file is denoted by U infront of the the file name.
+"git add a.txt" or for multiple file"git add ." is the command for utracked to staging area or authorized
+File State	Description	                               Command used
+Untracked	New file, Git doesn't know about it yet	git add
+Staged	        File is added to staging (ready to commit)	git add
+Committed	Saved to the local Git history	        git commit  
+
+  (use "git rm --cached <file>..." to unstage)
+  
+  
+  credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git commit -m "Initial commit"                    with the message in quotes to know the purpose
+[master (root-commit) 11794bf] Initial commit                            11794bf commit id
+ 1 file changed, 3 insertions(+)
+ create mode 100644 a.txt
+ 
+ after commit the file is commited in the local area 
+ we need to git push for git remote repository    
+ commit id will same on local and remote
+ 
+ this process is for local repo
+--
+credentek@credentek-desktop:~/Music/devops/REPOS$ git clone https://github.com/suraj10297/technogeeksdevops.git
+Cloning into 'technogeeksdevops'...
+warning: You appear to have cloned an empty repository.
+credentek@credentek-desktop:~/Music/devops/REPOS$ cd technogeeksdevops/
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ ls -a
+.  ..  .git
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ ^C
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git init
+Reinitialized existing Git repository in /home/credentek/Music/devops/REPOS/technogeeksdevops/.git/
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git add a.txt 
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git status
+On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   a.txt
+
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ ^C
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git commit -m "Initial commit"
+[master (root-commit) 11794bf] Initial commit
+ 1 file changed, 3 insertions(+)
+ create mode 100644 a.txt
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ 
+--
+
+
+to sync changes from remote repo to local repo - git pull
+
+
+
+
+
+git push origin
+What is origin?
+
+When you clone a repository from somewhere (like GitHub, GitLab, Bitbucket, etc.), Git automatically names the remote repository you cloned from as origin by default.
+
+It's basically an alias or shortcut that refers to the URL of the remote repository.
+
+Why use origin?
+
+It tells Git where you want to push your commits or fetch data from.
+
+You can have multiple remotes (like origin, upstream, etc.), so specifying which remote you want to push to is important.
+
+The most common remote is origin because it’s the default name Git gives.
+
+
+git log
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git log
+commit 188994f709910c812f79953ad1533b41effb3fb9 (HEAD -> dev, origin/dev)
+Author: suraj10297 <ssgawade100297@gmail.com>
+Date:   Tue Sep 2 14:53:05 2025 +0530
+
+    removed b.txt
+

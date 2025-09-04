@@ -1,0 +1,123 @@
+Shell Scripting
+  
+  
+  What is linux shell?
+        a shell provide an environment to a user to execute commands and interact with kernel.
+  --------------------------------
+  Kernel
+        to interact with hardware.
+  --------------
+  shell
+       user interface to perform task or command execute.
+         
+       shell types:
+               bash
+               sh
+               ksh
+               tsh
+               fish
+               zsh
+       to check shell type "echo $0"     cat /etc/shells
+       cat /etc/os-release      
+  
+  what is shell scripting?
+        -shell script consist of set of commands to perform a task.
+        -all the commands execute sequentially.
+        -some task liek file manipulation program execution,user interaction,automation of task etc can be done.
+         
+         eg.
+            vi 01_basic.sh
+            
+            
+            Command	Meaning
+             :w	Save (write) changes
+             :q	Quit (only if no changes made)
+             :wq or ZZ	Save and quit
+             :q!	Quit without saving changes
+             :x	Same as :wq (write and exit)
+            
+  what is shebang ?
+           "#!/bin/bash"      it is write for the linux os that which shell should use 
+           not mandatory to use.
+           echo- to print on terminal
+  
+  how to run script?
+         make sure script has execute permission "rwx"
+         run using 
+                 1. ./01_basic.sh      with execute permission
+                 2. bash 01_basic.sh   without execute permission
+                 3. /home/credentek/linux/docs/myscripts/01_basic.sh     run from another path
+  -----------------------------------------               
+  Comments
+          using '#' this is comment
+          multiline   <<comment
+                        This is
+                        multiline Comments
+                        comment
+ 
+ 
+                        ugo
+                        
+                        1. Give everyone full permissions:
+                            bash
+                            Copy
+                            Edit
+                            chmod a+rwx myfile.txt
+                            Adds read, write, and execute to user, group, and others.
+
+                        2. Give only the owner full permissions:
+                            bash
+                            Copy
+                            Edit
+                            chmod u+rwx myfile.txt
+                            
+                        3. Add execute only to group and others:
+                            bash
+                            Copy
+                            Edit
+                            chmod g,o+x myscript.sh
+                            
+                        4. Remove write access from everyone:
+                            bash
+                            Copy
+                            Edit
+                            chmod a-w filename
+                            
+                 Example Use Case:
+                      You write a script deploy.sh, and want it to be usable by everyone:
+ 
+                          bash
+                          Copy
+                          Edit
+                          chmod a+rwx deploy.sh
+                          
+                          
+Variable
+          a=10
+          name="Suraj"
+          age=28
+
+          echo "my name is $name and age is $age "                          
+
+Array:
+     myArray=(1 2 Hello "Hey man")
+    echo "${myArray[*]}"
+     ${myArray[*]:1} outputs all array elements starting from the second element (index 1) until the end.
+     myArray+=(New 30 10) ---to add new values
+
+
+String Operations 
+echo "length of the myVar is $myVariableLength"
+echo "Upper case is --${myVar^^}"
+echo "Lower case is --${myVar,,}"
+#replace
+newVar=${myVar/Buddy/World}
+echo "$newVar"
+#to Slice string
+echo "After Slice ${myVar:4:5}"
+                                     
+                                     
+user input
+read -p"what is your name?" name
+echo "your name is $name"
+

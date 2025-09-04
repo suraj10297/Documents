@@ -1,0 +1,58 @@
+Server Log aws
+      owner name = canonical name
+      
+      Go to the S3 Console:
+
+      Open the Amazon S3 Console.
+
+      Select the Bucket:
+
+       Click on the bucket name for which you want to disable the access logs.
+
+      Go to Properties:
+
+      In the bucket settings, go to the Properties tab.
+
+      Access Logging:
+
+      Under the Server Access Logging section, you will see whether it's enabled.
+
+       Disable Logging:
+
+      If enabled, you’ll have an option to disable it. Simply click the Edit button and uncheck the box that enables server access logging.
+
+      Save Changes:
+
+
+
+S3 security
+    user based- who will access the bucket.
+    
+    resource based-
+               bucket policy
+               access control list
+               
+               ARN-amazon resource name
+               
+               arn:aws:service_name:Account_id:Region_name:resource_name
+               
+               arn:aws:s3:::techdevopssuraj
+               
+               s3 is global service so account id and region name is blank.
+               
+               
+               "Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "Deny Delete Object",       - policy name
+			
+			"Principal": "*",                   - which users apply     perticular user then enter ARN user
+			
+			"Effect": "Deny",                  - perticular action deny
+			
+			"Action": "s3:DeleteObject",       - action to apply on objects
+			
+			"Resource": "arn:aws:s3:::techdevopssuraj"
+			
+		}
+	]

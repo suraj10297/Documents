@@ -1,0 +1,27 @@
+Linux 
+	it is an opensource os based on unix
+	known for security and flexibility
+	it is an open source kernel-
+				     kernel is core part of an os.managing system resources and communication between hardware and soft.
+
+features:
+	 opensource
+	 	   freely available can be modified source code.
+	 multiuser 
+	           multiple resources can access system resources simultaneously
+	 multitsaking 
+	           run multiple task simultaneously
+	 security
+	           Strong security features and regular updates.
+	 portability
+	           can run various hardware systems
+
+WinScp	 
+         a free SFTP,SCP and FTP client for windows that allows secure
+          file transfer between local machine and a remote server.         				     
+
+scp(Secure copy Protocol)
+         is a command line tool used for securely transfering files between a local and a remote host or between two remote hosts, using SSH for encryption and authentivation.
+
+
+         

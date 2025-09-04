@@ -1,0 +1,91 @@
+S3(Simple Storage Service)
+        provides infinite scaling storage.
+     
+      - can store virtually unlimited data
+          There is no fixed limit on how much data you can upload to S3.
+          Whether you're storing 1 file or 1 billion files, S3 can handle it.
+          You don't need to pre-provision storage or worry about running out of space.
+
+     -  Storage grows with your needs automatically
+          If your app or service suddenly needs to store a lot more data (like logs, videos, backups), S3 automatically scales without any manual effort.
+          You don’t have to upgrade hardware or reconfigure anything — AWS handles all of that behind the scenes.
+
+        Elastic and managed by AWS
+          It’s called “elastic storage” because it grows or shrinks based on what you store.
+          AWS manages the infrastructure, so you don’t worry about capacity planning, disks, or redundancy.
+
+        S3 is created at region level not at AZ(availability zone) level.
+          after creating the S3 at region level by default it connected to min of 3 AZ.if one AZ is down then the data wil available in other AZ.
+          but in case the region is down then the data will not
+       
+       
+        Bucket:
+              Folder to store the data in s3 service is S3 Bucket.
+              we palce our objects because its an object-based storage system.
+              globaly unique name of bucket.
+              A bucket is defined at the region level.
+              by default bucket is private in nature,over the internet we cannot access the bucket data , only we can fetch the data through the AWS account.
+       
+              Globally Unique	          Bucket name must be unique across all AWS accounts and regions.
+              Lowercase Only	          Bucket names must be all lowercase (no uppercase letters allowed).
+              Length	                  3 to 63 characters.
+              Allowed Characters	  a–z, 0–9, . (dot), and - (hyphen).
+              Start & End	          Must start and end with a letter or number.
+              No IP Format	          Cannot look like an IP address (e.g., 192.168.1.1 is invalid).
+              No Special Characters	  Underscores _, spaces, or special symbols are not allowed.
+              Avoid Dots for HTTPS	  Dots in names (e.g., my.bucket.name) can cause SSL certificate issues when using virtual-hosted–style URLs.
+              
+     s3 is the global service why we create the buckets?         
+     
+     
+     
+     versioning:
+               enable the versioning at bucket level so the entire bucket is getting versioned.
+               it helps to rollback in previous version.
+               it helps in accidental delete,versioning is enabled that file is not actually deleted it is stored there
+                      -When versioning is enabled on an S3 bucket:
+                       If you delete a file, S3 doesn’t immediately remove the object data.
+                       Instead, it adds a delete marker, which makes the file appear deleted when you list the bucket normally.
+                       All previous versions of the file still exist in the bucket and can be restored or accessed by specifying the version ID.
+                       So, the file is not actually deleted, just hidden behind the delete marker until you explicitly delete the versions.
+                       once we delete the version it delete the version nothing will create as delete marker version.
+                       when delete the delete marker version the previos version of the file will be restored.
+               every time we add the same file it add the new version.
+               everytime aws pointing to the latest file.
+     
+                
+     
+     encryption:
+                it is converting a plain text into a non understandable format.
+                key and algorithm encryption is not work.
+                key is become replacing of words eg.h-q, e-g,f-k etc. so need the key.
+                
+                SSE-s3 server side encryption :aws is managing the key,algorithm,encrypt the object,decrypt the object at the server side.100% done by AWS.encryption is AES-256
+                SSE-KMS: shared responsibility few things done by aws and few done by take care by user.user is take care of creation ,management,rotation of the keys,access of the keys,which key is
+                         to use.for that also user should use aws service KMS(key management service),using this service user create key , managing the key,access of the key .
+                         aws is using that key the encryption and decryption for the user.
+                SSE-C (own encryption key):user is creating its create key , managing the key,access of the key,encryption and decryption is also done by the user.aws has nothing to do.fully managed
+                                           by the user outside the server.
+                
+                when user download the data it always the decrypted by the aws in first two type.
+                
+                encryption in transit:
+                                  data is transfering to one server to another server in during that midpath encryption policies is there or not.this is achieved by SSl/TLS(HTTPS).
+                                  if any attacker is trying to fetch the data moving from one server to another is secured.
+                                  AWS has already.
+                                  
+                DATA a rest:
+                                  once data is reached there destination it is encrypted or not.
+                                  somebody stills the server then the data is accessible or not.
+               
+    
+    
+     S3 Storage Class:
+     	              Amazon S3 Standard(S3 Standard)
+     	                                            S3 Standard offers high durability,high availability and performance object storage for frequently accessed data.
+     	              
+     	              Amazon S3 Standard-Inferquent Access:
+     	                                            for data taht is accessed less frequently,but requires rapid access when needed.
+     	              Amazon S3 one zone infrequent access:
+     	              
+               

@@ -1,0 +1,32 @@
+what is a docker?
+     Docker is contaierization platform for developing, packaging,shipping and running applications.
+     it provide the ability to run an application in an isolated environment called a container.
+     makes developement and deployement efficient.
+     
+why we need docker?
+
+what is a container?
+     A way to package an application with all the required dependencies and configuration.
+     it can be easily shared
+     makes deployement and development efficient.
+ 
+ 
+     
+docker conatiners                                                        
+									   VMs
+									    High impact on os,slower,high disk space usage							
+low imapct on os, very fast, low disk space usage.                       sharing rebuilding and distribution is challenging
+sharing rebuilding and distribution is easy.                             Encapsulate whole machine
+encapsulation apps instead of whole machine.       
+
+
+DockerFile- 
+         it is a simple text file with instruction to build an image.eg. tools, commands
+         
+dockerRegistry- A docker registry is a central repository for storing and distributing docker images
+     
+     
+image- single file with all the dependencies and lib to run the program
+container- instance of an image.
+
+    version check docker -v

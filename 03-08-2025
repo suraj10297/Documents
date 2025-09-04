@@ -1,0 +1,45 @@
+Branch in Git
+     If you want different users to work on the same project but each user handles different information or different parts of the data/code, then Git branches are the perfect solution.
+
+ How Branches Help Multiple Users Work on the Same Project
+ Example Scenario:
+ Let's say you're building a website.
+ User A works on the login page.
+ User B works on the admin dashboard.
+ User C updates the database schema.
+ All three are working on the same Git repository, but using separate branches.
+ 
+ to change branch "git checkout uat"
+ to create new branch "git checkout -b dev" and auto switch to new branch                 -b is branch
+ 
+ git branch 
+* dev
+  master
+  uat
+  
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git status
+On branch dev
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    b.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git add
+Nothing specified, nothing added.
+Maybe you wanted to say 'git add .'?
+
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git add .
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git commit -m "removed b.txt"
+[dev 188994f] removed b.txt
+ 1 file changed, 8 deletions(-)
+ delete mode 100644 b.txt
+ 
+credentek@credentek-desktop:~/Music/devops/REPOS/technogeeksdevops$ git push origin dev
+if we are write the branch name after the origin it will push bydefault to master branch
+
+if we want create new empty branch in the dev branch it will not create empty branch.it will create with dev branch data.we need to delete the data from the new branch explicitly
+
+
+

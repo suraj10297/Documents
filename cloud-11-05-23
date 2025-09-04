@@ -1,0 +1,191 @@
+on premise?
+	softwares and hardwares are installed and run on computers or servers physically located at buisness site.
+	
+	high pay.
+	less scalability.
+	need lot of space for servers.
+	team for software and hardware maintenance.
+	less flexible- limited set of hardware 
+			if no. of users grows need to purchase new setup configure and then take input from users it will take good amount of time.
+	lower data security- orgnisation have limited knowledge ,limited budget
+	
+	
+what is cloud?
+  	platform that reduces the dependency on physical device.
+  	organizations not dependent on physical storage/server/network.
+  	Remote server,storage.
+  	
+  	pay as you go
+  	no server space required
+  	no experts required for software and hardware maintenance.
+  	more flexible- it will take seconds.
+  	more data security - all the best practices across the globe and organisation we are only using that.
+  	
+  	
+cloud computing deployment models
+	public cloud- 
+			open to all individual or an organization,anybody can use
+			need not pay for maintenance and upgrades
+			aws,azure,GCP,etc.
+			via internet
+			
+	private cloud- 
+			belongs to who owned and only allowed members or clients
+			need to pay
+			salesforce
+			via intranet private network
+			
+	hybrid cloud-  
+			combination of public and private cloud.
+			application important data on private cloud and something on public cloud  	
+			
+
+cloud computing service model
+	SaaS (Software as a serice)-
+			applications are hosted by third party provider and made available for user over the internet.
+			instead of purchasing and installing the software on individual computers or servers users subscribe to service and access it via web browser or application interface.
+			
+		characteristics-
+				Cloud-Based Access-
+						   Users access the software through the internet. The provider manages the infrastructure, software updates, and security.
+
+				Subscription Model-
+						   Typically offered via monthly or annual subscriptions, often with tiered pricing based on features or number of users.
+
+                     		Automatic Updates-
+						   Providers handle updates, patches, and new features, minimizing downtime or manual installation.
+
+				Scalability-
+				                  SaaS applications can scale quickly to accommodate more users or higher demand.
+
+				Multi-Tenancy Architecture-
+					          A single instance of the software serves multiple customers (tenants), with data separation and privacy maintained.
+					          
+	        Advantages:
+				Lower upfront costs
+
+				Accessible from anywhere
+
+				Easier collaboration
+
+				Reduced IT burden
+
+	        Disadvantages:
+				Dependence on internet connectivity
+
+				Limited customization
+
+				Ongoing subscription costs
+
+				Data security concerns (depending on provider)	
+				
+				
+		      Real-World Analogy: Using a Co-working Space or Café
+								Think of SaaS like walking into a café, ordering a coffee, and using their Wi-Fi.
+
+								You don’t rent the building.
+
+								You don’t brew the coffee.
+
+								You don’t clean up after.
+
+								You just use the service.
+
+							        With SaaS, everything is already built and running — you simply use the software via your browser or app.
+
+			      In Software Terms:
+								With SaaS, the software is:
+
+								Already developed
+
+								Already hosted
+
+								Maintained by the provider
+
+								You just sign in and start using it. No coding or configuration needed.
+				
+	
+				
+	
+	PaaS (Platform as a service)-
+			It's a category of cloud computing services that provides a platform allowing developers to build, deploy, and manage applications without dealing with the complexity of 			managing the underlying infrastructure (such as servers, storage, or networking).
+			Offers tools for coding, testing, and deploying applications.
+			
+			
+			Real-World Analogy:
+						 Renting a Fully Equipped Office
+							Think of PaaS like renting an office that already has:
+
+							Desks, chairs, Wi-Fi
+
+							Electricity, internet, coffee machine
+
+							Even cleaning services
+
+							You just walk in and start working on your project.
+
+						        You don’t worry about the plumbing or wiring — just focus on your work (i.e., writing and running code).
+
+	               In Software Terms:
+							You want to build and deploy an app, but you don’t want to deal with:
+
+							Server setup
+
+							Operating system updates
+
+							Security patches
+
+							Load balancing or scaling
+
+							With PaaS, the cloud provider handles all of that.
+
+							You just:
+
+							Write your code
+
+							Push it to the platform
+
+							The platform automatically builds, runs, and scales your app
+
+
+			
+			
+	IaaS (Infrastructure as a service)
+			Infrastructure as a Service (IaaS) is a cloud computing model that provides virtualized computing resources over the internet — like servers, storage, and networking.
+                       Think of it as renting the physical hardware (servers, storage, network) from a provider, so you don’t have to buy or maintain it yourself.
+                       
+                       
+                       Real-World Analogy:
+                       		 Renting a House
+						Think of IaaS like renting an empty house:
+
+						You get the structure: rooms (servers), water/electricity (networking), and storage space (disks).
+
+						But you bring in the furniture (software), paint the walls (install operating systems), and decorate (set up apps and services).
+
+					       You have flexibility, but you also have responsibilities.
+
+			In Software Terms:
+						You need a place to run your software (e.g., a website, database, or app backend).
+						With IaaS:
+
+						The cloud provider gives you virtual machines (servers) to run on.
+
+						You choose the operating system, install your own software, configure firewalls, etc.
+
+						You’re responsible for updates, security patches, and performance tuning.
+                       
+
+
+
+
+
+
+		Model	You manage...	          Provider manages...	            Example
+		IaaS	OS, app, runtime,data	  Hardware, VM, networking	    AWS EC2, Azure VMs
+		PaaS	App and data only	  Everything else (OS, runtime)    Heroku, Google App Engine
+		SaaS	Just use the app	  Everything	                    Gmail, Zoom, Dropbox
+
+                       
+                       
+                       			

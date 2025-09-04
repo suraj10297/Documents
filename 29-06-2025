@@ -1,0 +1,83 @@
+to check key pair used -- select instance >> click on Actions >> security >> Get windows password >> upload pem file >> decrypt password >> copy the password and use for RDP.
+for windows its .pem with decrypt password     for putty its .ppk
+RDP work on 3389  and ssh 22
+storage in window instance 30 gb by default in root volume we can not decrease it
+in case we are not able to find out which server in windows and linux or any other then open the instance and find in instance details
+windows has license issue maximum connection should be 2 if try to more than 2 then one of the connection is timed out.
+in linux there are multiple connections we are create. we use linux most because windows has licensing,security and patching issues.
+
+
+EC2 pricing model:
+   1.on demand instances:(we are using)
+           - no commitment.
+                     You can start an instance when you need it.
+                     You can stop or terminate it anytime — minutes, hours, or days later.
+                     You only pay for the time the instance is running (billed per second or per hour, depending on instance type).
+                     No need to sign up for 1-year or 3-year commitments.
+                     
+           - high flexibility:
+                      You can:
+                   Launch or terminate instances anytime
+                   Start or stop your instances whenever you want, without penalties or commitments.
+                   Change instance types (with some steps)
+                   You can switch your instance type (e.g., from t3.micro to t3.medium), but this requires:
+                   Stopping the instance
+                   Changing the instance type in the AWS Console or via CLI
+                   Starting the instance again
+                   Modify storage (EBS volumes), security groups, and other settings while the instance is stopped or running, depending on what you want to change.
+                   Scale up or down your compute resources easily as your workload changes.
+                   Important Notes:
+                   You cannot change the instance type while the instance is running; you must stop it first.
+                   Some changes (like changing the availability zone) require creating a new instance or AMI.
+                   On-demand pricing applies regardless of changes, so you only pay for what you use.
+                   Summary:
+                   High flexibility = you control when to start/stop, what instance type to use, and can adapt quickly to workload changes.
+
+
+           - no upfront payments
+                   You're billed only for compute time used; no need to pay in advance.
+           - easy to work with
+                   Simple to get started — no capacity planning or complex setup required.
+           - most expensive option
+                   Higher cost compared to Reserved or Spot Instances, but offers maximum convenience.
+  
+   2.Reserved instances:
+           - 1 or 3 year commitment
+           - low/moderate flexibility
+           - option for upfront payment
+           - difficult to work with
+           - cheap
+   we can change instance type of VM.
+   
+     3 payment methods 
+     no upfront - monthly bills          min discount
+     partially upfront - 50% advance remaining monthly
+     full upfront - 100% advance         max discount
+     
+     
+   3. Savings Plan  - similar to reserved instances but no flexibilty in the reserved instances
+            1 or 3 year commitment      
+           - high/moderate flexibility - rather than the reserving the instace type revering the instance family. "t2 medium" is not reserved it reserves "t2"
+           - option for upfront payment
+           - Easy to work with
+           - cheap   
+             
+   4. spot instances-   also called temporory instance only for 6 hrs
+           cheapest possible option (60 to 90% discount)
+           no commitment 
+           no flexibility
+           can get terminated by Aws
+           very Difficult to work with
+           
+ 
+ 1 EBS volume can not used by 2 instances.
+ 
+ Snapshot-
+ volume is region and az specific.
+ snapshots are only region specific.
+ by using 1 snapshot can make volume inn any az and region. snapshot can transfer any region
+ use for backup     
+ 
+    while creating EBS volume can be encrypted after creating cannot.
+    also when creating volume from using snapshot that time alsocan be encrypetd.      
+           
